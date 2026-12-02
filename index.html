@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#a64d83">
+<link rel="manifest" href="manifest.json">
+<title>ليان</title>
+<style>
+body{margin:0;background:#f8edf4;color:#40283b;font-family:Tahoma,Arial,sans-serif}
+main{max-width:520px;margin:auto;padding:16px}
+.card{background:white;border-radius:20px;padding:18px;margin:12px 0;box-shadow:0 5px 20px #0001}
+h1{text-align:center;color:#a64d83}
+figure{margin:10px auto;text-align:center;font-size:110px}
+button{border:0;border-radius:13px;padding:12px;margin:4px;background:#f2dfeb;color:#492b42;font-size:15px}
+#chat{height:190px;overflow:auto;background:#fcf8fb;padding:10px;border-radius:12px}
+.msg{padding:9px;margin:6px;border-radius:12px;max-width:85%}.her{background:#f2dfeb;margin-left:auto}.you{background:#e5e9fb;margin-right:auto}
+input{padding:12px;border:1px solid #ddd;border-radius:12px;width:65%;font-size:15px}
+</style></head>
+<body><main>
+<h1>ليان ❤️</h1>
+<section class="card"><figure id="girl">👩🏻‍🦰</figure><p id="mood" style="text-align:center">أهلاً فيك! سعيدة بوجودك 🌷</p>
+<div style="text-align:center">
+<button onclick="move('👋','ليان تلوّح لك!')">تلويح</button>
+<button onclick="move('😉','غمزة مشاكسة!')">غمزة</button>
+<button onclick="move('💃','ليان ترقص رقصة مرحة!')">رقص</button>
+<button onclick="move('🥰','ابتسامة لك!')">ابتسامة</button>
+<button onclick="move('🫶','قلب ومودة!')">قلب</button>
+</div></section>
+<section class="card"><h3>الدردشة مع ليان</h3><div id="chat"><div class="msg her">أهلاً فيك ❤️ كيف كان يومك؟</div></div>
+<form id="form"><input id="entry" placeholder="اكتب رسالتك..." autocomplete="off"><button>إرسال</button></form>
+<p><button onclick="speak()">🔊 قراءة آخر رد</button></p></section>
+<p style="font-size:12px;text-align:center">نسخة تجريبية تعمل في المتصفح. الدردشة بردود محلية وليست ذكاءً اصطناعياً متصلاً.</p>
+</main>
+<script>
+let last='أهلاً فيك ❤️ كيف كان يومك؟';
+function move(face,text){document.getElementById('girl').textContent=face;document.getElementById('mood').textContent=text;last=text}
+function add(t,c){let d=document.createElement('div');d.className='msg '+c;d.textContent=t;chat.appendChild(d);chat.scrollTop=chat.scrollHeight}
+form.onsubmit=e=>{e.preventDefault();let t=entry.value.trim();if(!t)return;add(t,'you');entry.value='';let r=/مرحبا|اهلا|هلا/.test(t)?'يا أهلاً فيك، نورتني ❤️':/كيفك/.test(t)?'أنا بخير ومبسوطة بحكيك 😊':/رقص/.test(t)?'يلا نرقص 💃':/احبك|بحبك/.test(t)?'كلامك لطيف كثير 🥰':'احكيلي أكثر، أنا أسمعك 🌷';setTimeout(()=>{add(r,'her');last=r},250)};
+function speak(){if(!speechSynthesis)return;let u=new SpeechSynthesisUtterance(last);u.lang='ar';speechSynthesis.speak(u)}
+if('serviceWorker'in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./service-worker.js').catch(()=>{});
+</script></body></html>
