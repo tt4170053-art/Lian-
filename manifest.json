@@ -1,0 +1,10 @@
+{
+  "name": "ليان - رفيقتك الافتراضية",
+  "short_name": "ليان",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f8edf4",
+  "theme_color": "#a64d83"
+}
